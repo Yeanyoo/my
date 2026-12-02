@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E3">
+<title>연우 | 예비 사서교사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F2E3; --paper:#FFFDF6; --green:#2F6B4F; --green-soft:#DDE9D5; --ink:#23312A; --muted:#5E6B62;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif; --sans:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:72px 24px 56px}
+@media (max-width:480px){main{padding:48px 20px 40px}.shelf div{padding:16px 18px}}
+.hero{padding-bottom:48px;border-bottom:2px solid var(--green)}
+.role{margin:0 0 8px;color:var(--green);font-weight:500;font-size:15px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(56px,14vw,96px);line-height:1.05;margin:0 0 28px;color:var(--green);letter-spacing:.04em}
+.intro{font-family:var(--serif);font-size:clamp(19px,3.6vw,23px);line-height:1.85;margin:0;max-width:30em}
+h2{font-family:var(--serif);font-size:22px;margin:52px 0 20px;color:var(--ink)}
+.shelf{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.shelf li{display:grid;grid-template-columns:10px 1fr;background:var(--paper);border-radius:4px;overflow:hidden;box-shadow:0 1px 0 rgba(47,107,79,.18)}
+.shelf li::before{content:"";background:var(--green)}
+.shelf li:nth-child(3n+2)::before{background:#5C9570}
+.shelf li:nth-child(3n)::before{background:#8DBA8F}
+.shelf div{padding:18px 22px}
+.shelf strong{display:block;font-family:var(--serif);font-size:20px;color:var(--green);margin-bottom:2px}
+.shelf span{color:var(--muted);font-size:15px}
+.project{display:grid;grid-template-columns:10px 1fr;background:var(--paper);border-radius:4px;overflow:hidden;box-shadow:0 1px 0 rgba(47,107,79,.18);text-decoration:none;color:inherit}
+.project::before{content:"";background:var(--green)}
+.project div{padding:18px 22px}
+.project strong{display:block;font-family:var(--serif);font-size:20px;color:var(--green);margin-bottom:2px}
+.project span{color:var(--muted);font-size:15px}
+.project:hover{background:#fff}
+.project:hover strong{text-decoration:underline}
+.contact{background:var(--green-soft);border-radius:4px;padding:24px 26px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.contact p{margin:0;color:var(--ink)}
+.contact a{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:500}
+.contact a:hover{background:#245640}
+a:focus-visible{outline:3px solid #1c4733;outline-offset:3px}
+footer{margin-top:56px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="role">공주대학교 문헌정보교육과 졸업, 예비 사서교사</p>
+    <h1>연우</h1>
+    <p class="intro">조용히 마음을 고르고, 책에서 질문을 찾고, 무대의 여운을 오래 간직합니다. 그렇게 쌓은 이야기를 학교 도서관에서 학생들과 나누는 사서교사를 꿈꿉니다.</p>
+  </header>
+
+  <section aria-labelledby="interests">
+    <h2 id="interests">관심사</h2>
+    <ul class="shelf">
+      <li><div><strong>명상</strong><span>하루의 속도를 늦추고 마음을 고르는 시간</span></div></li>
+      <li><div><strong>독서</strong><span>책 속에서 질문을 건져 올리는 일</span></div></li>
+      <li><div><strong>뮤지컬</strong><span>무대가 남기는 여운을 모으는 일</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="activities">
+    <h2 id="activities">주요 활동</h2>
+    <ul class="shelf">
+      <li><div><strong>학교 현장 경험</strong><span>교생실습, 학교도서관 봉사활동, 교육봉사 약 60시간으로 현장을 익혔어요</span></div></li>
+      <li><div><strong>초등학생 재능봉사 캠프</strong><span>일주일 동안 초등학생들과 프로그램을 운영하며, 동화책으로 팝업북 만들기를 진행했어요</span></div></li>
+      <li><div><strong>명상 동아리 회장 (2026)</strong><span>동아리를 이끌며 명상을 함께 나눴어요</span></div></li>
+      <li><div><strong>호주 워킹홀리데이</strong><span>낯선 곳에서 일하고 지내며 시야를 넓혔어요</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">프로젝트</h2>
+    <a class="project" href="workout-log.html" target="_blank" rel="noopener">
+      <div><strong>오늘의 운동 체크리스트</strong><span>오늘 할 운동을 체크하며 챙기는 나만의 리스트</span></div>
+    </a>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">연락하기</h2>
+    <div class="contact">
+      <p>love@is.com</p>
+      <a href="mailto:love@is.com">메일 보내기</a>
+    </div>
+  </section>
+
+  <footer>© 연우</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E3">
+<title>오늘의 운동 체크리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F2E3; --paper:#FFFDF6; --green:#2F6B4F; --green-soft:#DDE9D5; --ink:#23312A; --muted:#5E6B62;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif; --sans:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.7;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:40px 20px 48px}
+.back{color:var(--green);text-decoration:none;font-weight:500;font-size:15px}
+.back:hover{text-decoration:underline}
+h1{font-family:var(--serif);font-size:clamp(30px,8vw,42px);line-height:1.2;margin:20px 0 4px;color:var(--green)}
+.date{margin:0 0 24px;color:var(--muted)}
+.progress{background:var(--green-soft);border-radius:999px;height:10px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--green);transition:width .25s}
+.count{margin:8px 0 24px;font-weight:500}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:6px;box-shadow:0 1px 0 rgba(47,107,79,.18);padding:4px 6px 4px 14px}
+label{flex:1;display:flex;align-items:center;gap:14px;padding:10px 0;cursor:pointer;min-width:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:none}
+.txt{overflow-wrap:anywhere}
+li.done .txt{color:var(--muted);text-decoration:line-through}
+.del{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;width:44px;height:44px;border-radius:6px;cursor:pointer}
+.del:hover{background:var(--green-soft);color:var(--green)}
+.empty{color:var(--muted);padding:16px 0}
+.add{display:flex;gap:10px;margin-top:24px}
+.add input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:1.5px solid #B9CDB5;border-radius:6px;background:var(--paper);color:var(--ink)}
+.add button{font:inherit;font-weight:500;background:var(--green);color:#fff;border:0;border-radius:6px;padding:0 20px;cursor:pointer}
+.add button:hover{background:#245640}
+.reset{margin-top:28px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0}
+:focus-visible{outline:3px solid #1c4733;outline-offset:2px}
+@media (max-width:480px){main{padding:28px 16px 40px}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">홈으로 돌아가기</a>
+  <h1>오늘의 운동 체크리스트</h1>
+  <p class="date" id="date"></p>
+
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div>
+  <p class="count" id="count"></p>
+
+  <ul id="list"></ul>
+
+  <div class="add">
+    <input id="newItem" type="text" placeholder="운동 추가하기 (예: 플랭크 1분)" maxlength="60" aria-label="추가할 운동">
+    <button id="addBtn" type="button">추가</button>
+  </div>
+  <button class="reset" id="resetBtn" type="button">체크 모두 해제</button>
+</main>
+
+<script>
+(function(){
+  var KEY='workout-checklist-v1';
+  var n=new Date();
+  var today=n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate();
+  var state={items:[],day:today};
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){state=JSON.parse(raw);}
+      else{state={items:[{t:'스트레칭',d:false},{t:'걷기 30분',d:false},{t:'근력 운동',d:false}],day:today};}
+    }catch(e){state={items:[{t:'스트레칭',d:false},{t:'걷기 30분',d:false},{t:'근력 운동',d:false}],day:today};}
+    if(state.day!==today){state.items.forEach(function(i){i.d=false;});state.day=today;}
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  var list=document.getElementById('list');
+  function render(){
+    list.innerHTML='';
+    if(!state.items.length){
+      var p=document.createElement('p');p.className='empty';p.textContent='아직 운동이 없어요. 아래에서 오늘 할 운동을 추가해 보세요.';list.appendChild(p);
+    }
+    state.items.forEach(function(it,idx){
+      var li=document.createElement('li');if(it.d)li.className='done';
+      var lb=document.createElement('label');
+      var cb=document.createElement('input');cb.type='checkbox';cb.checked=it.d;
+      cb.addEventListener('change',function(){it.d=cb.checked;save();render();});
+      var sp=document.createElement('span');sp.className='txt';sp.textContent=it.t;
+      lb.appendChild(cb);lb.appendChild(sp);
+      var del=document.createElement('button');del.type='button';del.className='del';del.textContent='×';del.setAttribute('aria-label',it.t+' 삭제');
+      del.addEventListener('click',function(){state.items.splice(idx,1);save();render();});
+      li.appendChild(lb);li.appendChild(del);list.appendChild(li);
+    });
+    var done=state.items.filter(function(i){return i.d;}).length,total=state.items.length;
+    var pct=total?Math.round(done/total*100):0;
+    document.getElementById('bar').style.width=pct+'%';
+    document.getElementById('progress').setAttribute('aria-valuenow',pct);
+    document.getElementById('count').textContent=total?(done===total?'오늘 운동을 모두 마쳤어요! ('+done+'/'+total+')':done+'/'+total+' 완료'):'';
+  }
+
+  function add(){
+    var inp=document.getElementById('newItem'),v=inp.value.trim();
+    if(!v)return;
+    state.items.push({t:v,d:false});inp.value='';save();render();inp.focus();
+  }
+  document.getElementById('addBtn').addEventListener('click',add);
+  document.getElementById('newItem').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add();}});
+  document.getElementById('resetBtn').addEventListener('click',function(){state.items.forEach(function(i){i.d=false;});save();render();});
+
+  document.getElementById('date').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+  load();render();
+})();
+</script>
+</body>
+</html>

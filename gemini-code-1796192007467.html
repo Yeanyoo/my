@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="유정 | 예비 사서교사" />
+  <title>유정 (Yujeong) | 예비 사서교사</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-main: #FAF8F5;
+      --bg-card: #F4F1EA;
+      --green-deep: #2E5A44;
+      --green-sage: #6B8E78;
+      --green-tint: #EBF1ED;
+      --text-main: #222623;
+      --text-sub: #5A635D;
+      --border-soft: #E3DFD7;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+    }
+
+    .font-serif-kr {
+      font-family: 'Noto Serif KR', Georgia, serif;
+    }
+
+    /* 상단 스크롤 진행 바 */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6B8E78, #2E5A44);
+      width: 0%;
+      z-index: 60;
+      transition: width 0.1s ease-out;
+    }
+
+    /* 탭 버튼 활성화 스타일 */
+    .filter-btn.active {
+      background-color: #2E5A44;
+      color: #FAF8F5;
+      border-color: #2E5A44;
+    }
+
+    /* 토스트 애니메이션 */
+    #toast {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* 모바일 하단 안전 영역 */
+    .pb-safe {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) {
+      .pb-safe {
+        padding-bottom: 4rem;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#EBF1ED] selection:text-[#2E5A44] pb-safe">
+
+  <!-- 상단 스크롤 진행률 바 -->
+  <div id="scroll-progress"></div>
+
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E3DFD7]">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 group">
+        <span class="w-2 h-2 rounded-full bg-[#2E5A44] group-hover:scale-125 transition-transform"></span>
+        <span class="font-serif-kr font-semibold text-base sm:text-lg tracking-tight text-[#222623]">유정</span>
+        <span class="text-xs text-[#6B8E78] font-medium hidden xs:inline">Yujeong</span>
+      </a>
+
+      <!-- 데스크톱 내비게이션 -->
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-[#5A635D]">
+        <a href="#interests" class="hover:text-[#2E5A44] transition-colors">관심사</a>
+        <a href="#activities" class="hover:text-[#2E5A44] transition-colors">주요 활동</a>
+        <a href="#contact" class="hover:text-[#2E5A44] transition-colors">연락처</a>
+      </nav>
+
+      <button onclick="copyText('love@is.com', '이메일 주소가 복사되었습니다')"
+        class="text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full bg-[#EBF1ED] text-[#2E5A44] hover:bg-[#2E5A44] hover:text-[#FAF8F5] transition-colors">
+        이메일 복사
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-3xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 space-y-16 sm:space-y-24">
+
+    <!-- 1. Hero / 소개 섹션 -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF1ED] text-[#2E5A44] text-xs sm:text-sm font-medium">
+        <span>예비 사서교사</span>
+        <span class="text-[#6B8E78]">•</span>
+        <span>Pre-service Teacher Librarian</span>
+      </div>
+
+      <h1 class="font-serif-kr text-2xl sm:text-4xl font-bold leading-snug sm:leading-tight text-[#222623]">
+        안녕하세요,<br />
+        책과 사람이 만나는 공간을 가꾸는<br />
+        예비 사서교사 <span class="text-[#2E5A44] underline decoration-[#6B8E78]/40 underline-offset-8">유정</span>입니다.
+      </h1>
+
+      <p class="text-sm sm:text-base leading-relaxed text-[#5A635D] max-w-2xl">
+        학교도서관이 학생들에게 편안한 쉼터이자 스스로 질문을 찾아가는 배움의 공간이 되기를 바랍니다.
+        자료의 체계적인 조직과 다정한 큐레이션을 바탕으로, 일상 속에서 책과 자연스럽게 가까워지는 경험을 설계하고자 합니다.
+      </p>
+
+      <div class="pt-2 flex flex-wrap gap-3">
+        <a href="#activities"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#2E5A44] text-[#FAF8F5] text-sm font-medium hover:bg-[#244735] transition-colors shadow-sm">
+          주요 활동 살펴보기
+        </a>
+        <button onclick="copyText('love@is.com', '이메일(love@is.com)이 복사되었습니다')"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#F4F1EA] border border-[#E3DFD7] text-[#222623] text-sm font-medium hover:border-[#6B8E78] transition-colors">
+          love@is.com
+        </button>
+      </div>
+    </section>
+
+    <hr class="border-[#E3DFD7]" />
+
+    <!-- 2. 관심사 섹션 (명상, 독서, 뮤지컬) -->
+    <section id="interests" class="scroll-mt-20 space-y-6">
+      <div class="space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#6B8E78]">Interests</span>
+        <h2 class="font-serif-kr text-xl sm:text-2xl font-bold text-[#222623]">관심사</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- 명상 -->
+        <article class="p-5 sm:p-6 rounded-2xl bg-[#F4F1EA] border border-[#E3DFD7] hover:border-[#6B8E78] transition-colors space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#EBF1ED] text-[#2E5A44] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif-kr font-semibold text-lg text-[#222623]">명상</h3>
+          <p class="text-sm leading-relaxed text-[#5A635D]">
+            호흡에 집중하며 하루의 속도를 늦추고, 내면의 고요함과 균형을 돌보는 시간을 소중히 여깁니다.
+          </p>
+        </article>
+
+        <!-- 독서 -->
+        <article class="p-5 sm:p-6 rounded-2xl bg-[#F4F1EA] border border-[#E3DFD7] hover:border-[#6B8E78] transition-colors space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#EBF1ED] text-[#2E5A44] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <h3 class="font-serif-kr font-semibold text-lg text-[#222623]">독서</h3>
+          <p class="text-sm leading-relaxed text-[#5A635D]">
+            문학과 그림책, 인문서를 폭넓게 읽으며 인상 깊은 문장을 기록하고 다른 이들과 나누는 것을 좋아합니다.
+          </p>
+        </article>
+
+        <!-- 뮤지컬 -->
+        <article class="p-5 sm:p-6 rounded-2xl bg-[#F4F1EA] border border-[#E3DFD7] hover:border-[#6B8E78] transition-colors space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#EBF1ED] text-[#2E5A44] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+            </svg>
+          </div>
+          <h3 class="font-serif-kr font-semibold text-lg text-[#222623]">뮤지컬</h3>
+          <p class="text-sm leading-relaxed text-[#5A635D]">
+            음악과 서사가 어우러진 무대 예술을 감상하며 인물의 감정선과 이야기의 힘을 깊이 들여다봅니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="border-[#E3DFD7]" />
+
+    <!-- 3. 주요 활동 소개 섹션 -->
+    <section id="activities" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#6B8E78]">Activities</span>
+          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold text-[#222623]">주요 활동</h2>
+        </div>
+
+        <!-- 카테고리 필터 -->
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="활동 카테고리 필터">
+          <button onclick="filterActivities('all', this)" class="filter-btn active text-xs px-3 py-1.5 rounded-full border border-[#E3DFD7] text-[#5A635D] transition-colors">
+            전체
+          </button>
+          <button onclick="filterActivities('school', this)" class="filter-btn text-xs px-3 py-1.5 rounded-full border border-[#E3DFD7] text-[#5A635D] hover:border-[#6B8E78] transition-colors">
+            학교 현장
+          </button>
+          <button onclick="filterActivities('major', this)" class="filter-btn text-xs px-3 py-1.5 rounded-full border border-[#E3DFD7] text-[#5A635D] hover:border-[#6B8E78] transition-colors">
+            전공·연구
+          </button>
+          <button onclick="filterActivities('project', this)" class="filter-btn text-xs px-3 py-1.5 rounded-full border border-[#E3DFD7] text-[#5A635D] hover:border-[#6B8E78] transition-colors">
+            기록·프로젝트
+          </button>
+        </div>
+      </div>
+
+      <div id="activity-list" class="space-y-4">
+        <!-- 활동 1 -->
+        <article data-category="school" class="activity-item p-5 sm:p-6 rounded-2xl bg-[#F4F1EA] border border-[#E3DFD7] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-[#EBF1ED] text-[#2E5A44]">학교 현장</span>
+            <span class="text-xs text-[#6B8E78]">교육실습</span>
+          </div>
+          <h3 class="font-serif-kr font-semibold text-base sm:text-lg text-[#222623]">학교도서관 교육실습 및 독서 수업 운영</h3>
+          <p class="text-sm leading-relaxed text-[#5A635D]">
+            중·고등학교 현장에서 도서관 이용 교육 및 교과 연계 독서 수업을 기획·진행하며, 학생 눈높이에 맞춘 자료 추천과 열람 지도를 경험했습니다.
+          </p>
+        </article>
+
+        <!-- 활동 2 -->
+        <article data-category="school" class="activity-item p-5 sm:p-6 rounded-2xl bg-[#F4F1EA] border border-[#E3DFD7] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-[#EBF1ED] text-[#2E5A44]">학교 현장</span>
+            <span class="text-xs text-[#6B8E78]">교육봉사</span>
+          </div>
+          <h3 class="font-serif-kr font-semibold text-base sm:text-lg text-[#222623]">초등학교 교육봉사 및 그림책 독후 활동</h3>
+          <p class="text-sm leading-relaxed text-[#5A635D]">
+            초등학생 대상 학습 지원과 함께 그림책을 활용한 창작·팝업북 만들기 프로그램을 운영하며 즐거운 책 읽기 경험을 나누었습니다.
+          </p>
+        </article>
+
+        <!-- 활동 3 -->
+        <article data-category="major" class="activity-item p-5 sm:p-6 rounded-2xl bg-[#F4F1EA] border border-[#E3DFD7] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-[#EBF1ED] text-[#2E5A44]">전공·연구</span>
+            <span class="text-xs text-[#6B8E78]">문헌정보교육</span>
+          </div>
+          <h3 class="font-serif-kr font-semibold text-base sm:text-lg text-[#222623]">장서 개발·자료 조직 및 정보활용교육 연구</h3>
+          <p class="text-sm leading-relaxed text-[#5A635D]">
+            학교도서관 장서관리정책 수립, 목록·분류(KCR4·KORMARC) 실습 및 미디어 리터러시 기반 정보활용교육 지도안을 설계하고 있습니다.
+          </p>
+        </article>
+
+        <!-- 활동 4 -->
+        <article data-category="project" class="activity-item p-5 sm:p-6 rounded-2xl bg-[#F4F1EA] border border-[#E3DFD7] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-[#EBF1ED] text-[#2E5A44]">기록·프로젝트</span>
+            <span class="text-xs text-[#6B8E78]">큐레이션 & 커뮤니티</span>
+          </div>
+          <h3 class="font-serif-kr font-semibold text-base sm:text-lg text-[#222623]">교내 소모임 운영 및 독서·문화 아카이빙</h3>
+          <p class="text-sm leading-relaxed text-[#5A635D]">
+            교내 명상 소모임 운영진을 맡아 구성원들과 차분한 휴식과 소통의 장을 가꾸고, 읽은 책과 감상 기록을 꾸준히 정리하고 있습니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="border-[#E3DFD7]" />
+
+    <!-- 4. 연락처 / 공유 섹션 -->
+    <section id="contact" class="scroll-mt-20">
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#EBF1ED] border border-[#6B8E78]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#2E5A44]">Contact</span>
+          <h2 class="font-serif-kr text-xl sm:text-2xl font-bold text-[#222623]">편하게 연락해 주세요</h2>
+          <p class="text-sm text-[#5A635D]">
+            독서 교육, 도서관 활동, 혹은 소소한 책 이야기도 언제든 환영합니다.
+          </p>
+          <p class="text-sm font-semibold text-[#2E5A44] pt-1">love@is.com</p>
+        </div>
+
+        <div class="flex flex-col xs:flex-row sm:flex-col gap-2.5 shrink-0">
+          <button onclick="copyText('love@is.com', '이메일 주소가 복사되었습니다')"
+            class="px-5 py-2.5 rounded-xl bg-[#2E5A44] text-[#FAF8F5] text-sm font-medium hover:bg-[#244735] transition-colors text-center">
+            이메일 복사하기
+          </button>
+          <button onclick="copyCurrentUrl()"
+            class="px-5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#6B8E78]/40 text-[#2E5A44] text-sm font-medium hover:bg-[#F4F1EA] transition-colors text-center">
+            페이지 링크 복사
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="pt-4 pb-6 text-center text-xs text-[#6B8E78]">
+      © 2026 유정 (Yujeong). All rights reserved.
+    </footer>
+  </main>
+
+  <!-- 모바일 전용 하단 플로팅 퀵 액션 바 -->
+  <nav aria-label="모바일 빠른 이동"
+    class="sm:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border border-[#E3DFD7] shadow-lg rounded-2xl px-3 py-2 flex items-center justify-around">
+    <a href="#top" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium text-[#5A635D] hover:text-[#2E5A44]">
+      <span>소개</span>
+    </a>
+    <a href="#interests" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium text-[#5A635D] hover:text-[#2E5A44]">
+      <span>관심사</span>
+    </a>
+    <a href="#activities" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium text-[#5A635D] hover:text-[#2E5A44]">
+      <span>주요활동</span>
+    </a>
+    <button onclick="copyText('love@is.com', '이메일(love@is.com)이 복사되었습니다')"
+      class="px-3.5 py-1.5 rounded-xl bg-[#2E5A44] text-[#FAF8F5] text-xs font-medium">
+      이메일 복사
+    </button>
+  </nav>
+
+  <!-- 복사 완료 토스트 알림 -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-20 sm:bottom-8 left-1/2 z-50 px-4 py-2.5 rounded-full bg-[#222623] text-[#FAF8F5] text-xs sm:text-sm font-medium shadow-lg whitespace-nowrap">
+    복사되었습니다
+  </div>
+
+  <script>
+    // 스크롤 진행 바
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = progress + '%';
+    });
+
+    // 활동 필터
+    function filterActivities(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.activity-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // 클립보드 복사 및 토스트 표시
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function copyText(text, message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(message));
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(message);
+      }
+    }
+
+    function copyCurrentUrl() {
+      copyText(window.location.href, '현재 페이지 주소가 복사되었습니다');
+    }
+  </script>
+</body>
+</html>

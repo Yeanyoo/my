@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f7cff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KDC 짝 맞추기">
+<title>KDC 주류 짝 맞추기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--w:min(100%,900px,max(320px,calc(100svh - 260px)));--bg:#cdeeff;--ink:#1d2b5e;--panel:#ffffff;--back:#4f7cff;--back2:#2f58d6;--face:#fffdf5;--facetx:#222;--ok:#22b07d;--okbg:#d9fbe9;--sun:#ffc93c;--sunink:#3b2a00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1838;--ink:#eaf0ff;--panel:#1a2754;--back:#5b85ff;--back2:#3558c9;--face:#f4f6ff;--okbg:#c9f6df;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1838;--ink:#eaf0ff;--panel:#1a2754;--back:#5b85ff;--back2:#3558c9;--face:#f4f6ff;--okbg:#c9f6df;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 14px 28px}
+h1{margin:4px 0 0;font-size:clamp(28px,7vw,40px);font-weight:400;letter-spacing:.01em}
+.hud{display:flex;gap:10px;width:var(--w)}
+.stat{flex:1;background:var(--panel);border-radius:16px;padding:8px 6px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.stat small{display:block;font-size:14px;opacity:.75}
+.stat b{font-weight:400;font-size:28px;display:inline-block}
+.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.35);color:var(--ok)}}
+.bar{display:flex;gap:10px;width:var(--w)}
+button{font:inherit;color:inherit}
+.btn{flex:1;border:0;border-radius:16px;padding:12px;font-size:20px;cursor:pointer;background:var(--sun);color:var(--sunink);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.8vw,12px);width:var(--w)}
+.card{position:relative;aspect-ratio:4/5;border:0;padding:0;background:none;perspective:700px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card:disabled{cursor:default}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.on .in{transform:rotateY(180deg)}
+.b,.f{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b{background:radial-gradient(circle at 25% 25%,rgba(255,255,255,.28) 0 14%,transparent 15%),radial-gradient(circle at 75% 75%,rgba(255,255,255,.2) 0 14%,transparent 15%),var(--back);box-shadow:0 5px 0 var(--back2);font-size:clamp(26px,8vw,40px)}
+.f{transform:rotateY(180deg);background:var(--face);color:var(--facetx);color:#1d2b5e;text-align:center;line-height:1.2;word-break:keep-all;padding:4px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.f.num{background:#dfe9ff;font-size:clamp(20px,6vw,36px)}
+.f.nm{background:#fff1c2;font-size:clamp(13px,3.7vw,22px)}
+.card.done .f{background:var(--okbg);box-shadow:0 0 0 4px var(--ok)}
+.card.pop .f{animation:pop .5s .3s}
+@keyframes pop{50%{transform:rotateY(180deg) scale(1.15)}}
+.modal{position:fixed;inset:0;background:rgba(10,20,60,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}
+.dlg{background:var(--panel);border-radius:26px;padding:28px 24px;text-align:center;max-width:360px;width:100%;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.dlg h2{margin:0 0 8px;font-size:34px;font-weight:400}
+.dlg p{margin:0 0 18px;font-size:20px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.card{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{overflow-x:hidden}
+@media (min-width:700px){h1{font-size:48px}.stat small{font-size:18px}.stat b{font-size:36px}.btn{font-size:24px;padding:16px}.f.num{font-size:clamp(36px,5.5vw,60px)}.f.nm{font-size:clamp(22px,3.2vw,34px)}.b{font-size:48px}.dlg{max-width:460px}.dlg h2{font-size:44px}.dlg p{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.in{transition-duration:.01s}.card.pop .f,.bump{animation:none}}
+</style>
+</head>
+<body>
+<h1>KDC 주류 짝 맞추기</h1>
+<div class="hud" aria-live="polite">
+  <div class="stat"><small>점수</small><b id="score">0</b></div>
+  <div class="stat"><small>시도</small><b id="tries">0</b></div>
+  <div class="stat"><small>남은 짝</small><b id="left">10</b></div>
+</div>
+<div class="bar">
+  <button class="btn" id="restart">다시 시작</button>
+  <button class="btn alt" id="mute" aria-pressed="false">소리 켜짐</button>
+</div>
+<div class="board" id="board"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="dlg">
+    <h2 id="mt">주류를 모두 맞혔어요!</h2>
+    <p id="final"></p>
+    <button class="btn" id="again">한 번 더 하기</button>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+const KDC=[['000','총류'],['100','철학'],['200','종교'],['300','사회과학'],['400','자연과학'],['500','기술과학'],['600','예술'],['700','언어'],['800','문학'],['900','역사']];
+const $=s=>document.querySelector(s);
+const board=$('#board'),sc=$('#score'),tr=$('#tries'),lf=$('#left'),modal=$('#modal');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let first=null,lock=false,score=0,tries=0,matched=0,muted=false,ac=null;
+
+/* 효과음 (Web Audio, 파일 없이 합성) */
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac}
+function tone(f,d=.15,type='sine',at=0,v=.15){
+  if(muted)return;const c=audio();if(!c)return;
+  const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);
+}
+const sfx={
+  flip:()=>tone(520,.08,'triangle'),
+  ok:()=>{tone(660,.12);tone(880,.22,'sine',.1)},
+  no:()=>tone(220,.28,'sawtooth',0,.07),
+  win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.28,'triangle',i*.12))
+};
+
+/* 게임 로직 */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function update(bump){
+  sc.textContent=score;tr.textContent=tries;lf.textContent=KDC.length-matched;
+  if(bump){sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}
+}
+function start(){
+  first=null;lock=false;score=tries=matched=0;
+  modal.classList.remove('show');update();board.innerHTML='';
+  const deck=[];
+  KDC.forEach(([no,nm])=>{deck.push({k:no,t:no,c:'num',a:no+'번 분류'});deck.push({k:no,t:nm,c:'nm',a:nm})});
+  shuffle(deck).forEach(d=>{
+    const b=document.createElement('button');
+    b.className='card';b.dataset.k=d.k;b.setAttribute('aria-label','뒤집지 않은 카드');
+    b.innerHTML='<span class="in"><span class="b">📚</span><span class="f '+d.c+'" aria-hidden="true">'+d.t+'</span></span>';
+    b.onclick=()=>pick(b,d.a);
+    board.appendChild(b);
+  });
+}
+function pick(b,n){
+  if(lock||b.classList.contains('on'))return;
+  audio();sfx.flip();
+  b.classList.add('on');b.setAttribute('aria-label',n+' 카드');
+  if(!first){first=b;return}
+  const a=first;first=null;tries++;
+  if(a.dataset.k===b.dataset.k){
+    score+=10;matched++;
+    [a,b].forEach(x=>{x.classList.add('done','pop');x.disabled=true});
+    setTimeout(sfx.ok,300);update(true);
+    if(matched===KDC.length)setTimeout(win,900);
+  }else{
+    lock=true;update();setTimeout(sfx.no,350);
+    setTimeout(()=>{
+      [a,b].forEach(x=>{x.classList.remove('on');x.setAttribute('aria-label','뒤집지 않은 카드')});
+      lock=false;
+    },1000);
+  }
+}
+function win(){
+  sfx.win();
+  $('#final').textContent='점수 '+score+'점 · '+tries+'번 만에 주류 10개를 다 맞혔어요';
+  modal.classList.add('show');$('#again').focus();fireworks();
+}
+
+/* 폭죽 파티클 */
+const cv=$('#fx'),cx=cv.getContext('2d');let ps=[],raf=0;
+function size(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',size);size();
+function burst(x,y){
+  const n=reduce?16:48,h=Math.random()*360;
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n+Math.random()*.2,s=2+Math.random()*4.5;
+    ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:'hsl('+(h+Math.random()*60)+',95%,60%)',r:2+Math.random()*3});
+  }
+}
+function loop(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  ps=ps.filter(p=>p.l>0);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.99;p.l-=.014;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});
+  cx.globalAlpha=1;
+  raf=ps.length?requestAnimationFrame(loop):0;
+}
+function fireworks(){
+  for(let i=0;i<7;i++)setTimeout(()=>{
+    burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.4));
+    tone(160+Math.random()*220,.2,'square',0,.05);
+    if(!raf)raf=requestAnimationFrame(loop);
+  },i*380);
+}
+
+$('#restart').onclick=start;$('#again').onclick=start;
+$('#mute').onclick=e=>{muted=!muted;e.currentTarget.textContent=muted?'소리 꺼짐':'소리 켜짐';e.currentTarget.setAttribute('aria-pressed',muted)};
+start();
+</script>
+</body>
+</html>
